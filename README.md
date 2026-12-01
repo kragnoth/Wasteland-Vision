@@ -30,6 +30,12 @@ Visions live in `config/wastelandvision/visions/<id>/`. The bundled vision is **
   and only for world meshers (see below); `ItemRendererMixin` icons; `ItemStackMixin` names (render thread only);
   `BlockStateBaseMixin` empty outlines for vanished blocks; Jade + JEI plugins.
 
+## 0.24.5 - Server-driven visions
+- Lifting a lock (`/wastelandvision unlock`, or another mod calling `VisionServer.lock(player, "")`) now switches off the
+  vision that lock was holding on, instead of leaving it on screen. A different lock still switches straight to its vision.
+- `VisionServer.getLock(player)` / `lock(player, vision)` documented as the API for mods that drive visions (Kragnoth's Skill
+  Perks 1.5.0 uses them for corruption-driven visions).
+
 ## 0.24.3 - Release
 - `/wastelandvision release <players>`: frees those players even while `forceVision` is on (saved on the player).
   `unlock` puts them back under the server config; `lock` locks them into a vision. Use it for "everyone starts in the vision,

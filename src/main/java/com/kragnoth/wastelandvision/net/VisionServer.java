@@ -58,7 +58,11 @@ public final class VisionServer {
         PayloadRegistrar r = event.registrar("1").optional();
         r.playToServer(VisionStatePayload.TYPE, VisionStatePayload.CODEC, VisionServer::onState);
         r.playToClient(VisionLockPayload.TYPE, VisionLockPayload.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> WastelandState.serverLock = p.vision()));
+                (p, ctx) -> ctx.enqueueWork(() -> {
+                    String old = WastelandState.serverLock;
+                    WastelandState.serverLock = p.vision();
+                    if (WastelandState.lockListener != null && !old.equals(p.vision())) WastelandState.lockListener.accept(old, p.vision());
+                }));
     }
 
     public static String tagFor(String vision) {
@@ -92,6 +96,13 @@ public final class VisionServer {
         if (sp.connection.hasChannel(VisionLockPayload.TYPE)) PacketDistributor.sendToPlayer(sp, new VisionLockPayload(sp.getData(LOCK)));
     }
 
+    /** The player's lock: "" none, "<vision>" locked, RELEASED free. For other mods (e.g. corruption-driven visions). */
+    public static String getLock(ServerPlayer sp) {
+        return sp.getData(LOCK);
+    }
+
+    /** Lock a player into a vision ("" = unlock: back to the server config, and a vision the lock was holding on
+     *  switches off; RELEASED = free even under forceVision). Safe to call from other mods on the server thread. */
     public static void lock(ServerPlayer sp, String vision) {
         sp.setData(LOCK, vision);
         sendLock(sp);

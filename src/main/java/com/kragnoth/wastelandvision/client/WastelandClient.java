@@ -56,6 +56,7 @@ public final class WastelandClient {
         modBus.addListener(WastelandClient::onModifyBakingResult);
         modBus.addListener(VisionPacks::onAddPackFinders);
         modBus.addListener(RecolorSource::onRegister);
+        WastelandState.lockListener = WastelandClient::onLockChanged;
 
         NeoForge.EVENT_BUS.addListener(WastelandClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(WastelandClient::onTagsUpdated);
@@ -285,6 +286,22 @@ public final class WastelandClient {
         WastelandState.active = false;
         mc.levelRenderer.allChanged();
         if (mc.player != null) mc.player.displayClientMessage(Component.translatable("message.wastelandvision.key_removed"), true);
+    }
+
+    /**
+     * The server lifted (or changed) a lock: if the vision on screen is the one the old lock was holding, switch it off
+     * (a new lock turns its own vision on through enforceLock). Lets the server switch visions off again, e.g. when a
+     * player's corruption drops.
+     */
+    private static void onLockChanged(String old, String now) {
+        Minecraft mc = Minecraft.getInstance();
+        mc.execute(() -> {
+            if (old == null || old.isEmpty() || "*".equals(old) || !WastelandState.active || !old.equals(WastelandState.visionId)) return;
+            if (forcedVisionId() != null) return; // still locked (forceVision or the new lock): enforceLock handles it
+            WastelandState.active = false;
+            mc.levelRenderer.allChanged();
+            if (mc.player != null) mc.player.displayClientMessage(Component.translatable("message.wastelandvision.off"), true);
+        });
     }
 
     public static void toggle(Minecraft mc) {

@@ -41,6 +41,9 @@ creativeBypass = true         # creative/spectator players may toggle and cycle
 bypassPermissionLevel = 2     # ops (or cheats-on singleplayer) may too; 5 = nobody
 ```
 
+Per player: `/wastelandvision lock <players> <vision>` / `unlock` / `release` (saved on the player). Unlocking switches
+the vision that lock held off again (0.24.5). Mods can do the same from the server with `VisionServer.lock(player, vision)`.
+
 Locked players get "The haze won't lift." on the toggle/cycle keys; if a bypassing player turns it off
 and then drops back to survival or loses op, it switches back on by itself.
 
