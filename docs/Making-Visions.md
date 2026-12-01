@@ -506,6 +506,8 @@ Generators used by the bundled visions (examples of building a vision from scrip
 
 
 ## Keys, items and revealed text (0.24+)
+- `"lock_only": true` (0.24.6): the toggle/cycle keys never pick this vision; it only shows while a server lock holds it on
+  (`/wastelandvision lock`, or a mod such as Kragnoth's Skill Perks' corruption visions).
 - `"key_item": "minecraft:spyglass"` or `"#c:gems"`: the vision only switches on while that item is worn on the head or held.
 - `"items": {...}`: declare your own items (lenses, charms, keys) - see the README's 0.24.1 notes. `"key": true` makes one a key.
 - `reveal/<lang>.json` in the vision folder: translation keys that read as different text only while the vision is on.

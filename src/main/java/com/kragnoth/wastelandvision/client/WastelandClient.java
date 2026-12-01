@@ -156,7 +156,7 @@ public final class WastelandClient {
             if (f != null) return f;
         }
         Vision v = VisionManager.get(WVConfig.ACTIVE_VISION.get());
-        if (v == null && !VisionManager.all().isEmpty()) v = VisionManager.all().get(0);
+        if (v == null || v.lockOnly()) v = VisionManager.all().stream().filter(x -> !x.lockOnly()).findFirst().orElse(null);
         return v;
     }
 
@@ -335,7 +335,7 @@ public final class WastelandClient {
             if (mc.player != null) mc.player.displayClientMessage(Component.translatable("message.wastelandvision.locked"), true);
             return;
         }
-        List<Vision> all = VisionManager.all();
+        List<Vision> all = VisionManager.all().stream().filter(x -> !x.lockOnly()).toList();
         if (all.isEmpty()) return;
         Vision cur = selectedVision();
         int i = cur == null ? -1 : all.indexOf(cur);

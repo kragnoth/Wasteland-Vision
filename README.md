@@ -30,6 +30,9 @@ Visions live in `config/wastelandvision/visions/<id>/`. The bundled vision is **
   and only for world meshers (see below); `ItemRendererMixin` icons; `ItemStackMixin` names (render thread only);
   `BlockStateBaseMixin` empty outlines for vanished blocks; Jade + JEI plugins.
 
+## 0.24.6 - Lock-only visions
+- `"lock_only": true` in a vision.json: the toggle/cycle keys skip it; it is only seen while a server lock holds it on.
+
 ## 0.24.5 - Server-driven visions
 - Lifting a lock (`/wastelandvision unlock`, or another mod calling `VisionServer.lock(player, "")`) now switches off the
   vision that lock was holding on, instead of leaving it on screen. A different lock still switches straight to its vision.

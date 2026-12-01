@@ -11,4 +11,9 @@ import java.util.Map;
  */
 public record Vision(String id, String displayName, String description, Path folder, JsonObject json,
                      Map<String, StandIn> standins, Map<String, VisionItem> items) {
+    /** {@code "lock_only": true}: never picked by the toggle/cycle keys, only shown while a server lock holds it on
+     *  (e.g. visions another mod switches on and off). 0.24.6. */
+    public boolean lockOnly() {
+        return json != null && json.has("lock_only") && json.get("lock_only").isJsonPrimitive() && json.get("lock_only").getAsBoolean();
+    }
 }
